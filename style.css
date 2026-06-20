@@ -1,0 +1,166 @@
+﻿*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Vazirmatn',sans-serif;
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* پس زمینه متحرک */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+top:-50%;
+left:-50%;
+background:
+radial-gradient(circle,#00ffff22 0%,transparent 20%),
+radial-gradient(circle,#ff00ff22 0%,transparent 20%),
+radial-gradient(circle,#00ff8822 0%,transparent 20%);
+animation:bgMove 20s linear infinite;
+z-index:-1;
+}
+
+@keyframes bgMove{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+/* منو */
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:20px;
+padding:12px 30px;
+border-radius:50px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00ffff;
+transform:translateY(-3px);
+}
+
+/* هدر */
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+header h1{
+font-size:80px;
+font-weight:700;
+background:linear-gradient(90deg,#00ffff,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:float 4s ease-in-out infinite;
+}
+
+header p{
+margin-top:15px;
+font-size:22px;
+opacity:.8;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+/* سکشن */
+section{
+max-width:1200px;
+margin:auto;
+padding:80px 20px;
+}
+
+/* کارت */
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:25px;
+padding:30px;
+margin:25px 0;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,255,255,.15);
+}
+
+/* فرم */
+input,
+textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+color:white;
+font-family:inherit;
+}
+
+textarea{
+height:140px;
+resize:none;
+}
+
+button{
+background:linear-gradient(90deg,#00ffff,#00ff88);
+border:none;
+padding:15px 25px;
+border-radius:15px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* مهارت */
+.bar{
+height:14px;
+background:#1a2235;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.fill{
+height:100%;
+border-radius:20px;
+background:linear-gradient(90deg,#00ffff,#00ff88);
+}
+
+/* لینک‌ها */
+a{
+text-decoration:none;
+}
